@@ -1,0 +1,1 @@
+# odoo_re_sequnce_manager
