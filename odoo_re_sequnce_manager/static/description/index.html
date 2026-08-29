@@ -52,6 +52,7 @@
                     <li>Automatically suggest the model's <strong>Name</strong> field and matching sequence.</li>
                     <li>Order records by database ID or any stored Date/Datetime field.</li>
                     <li>Choose ascending or descending order and a starting number.</li>
+                    <li>Apply an optional domain to target only the records that need new numbers.</li>
                 </ul>
             </div>
             <div class="col-md-6">
@@ -80,13 +81,14 @@
                 <li><strong>Sequence Scope:</strong> choose Company-specific or Global.</li>
                 <li><strong>Company:</strong> in Company-specific mode, select the company whose records will be changed.</li>
                 <li><strong>Model:</strong> select the target model, for example Sales Order.</li>
+                <li><strong>Record Filter:</strong> optionally add a domain to limit the records included in the operation.</li>
                 <li><strong>Sequence Field:</strong> verify the character field containing the document number, usually Name.</li>
                 <li><strong>Connected Sequence:</strong> verify or select the sequence that must generate the new values.</li>
                 <li><strong>Order By:</strong> choose Record ID or Date Field.</li>
                 <li><strong>Date Field:</strong> when ordering by date, select the relevant Date or Datetime field.</li>
                 <li><strong>Direction:</strong> choose the lowest/oldest records first or the highest/newest records first.</li>
                 <li><strong>Start Number:</strong> enter the first numeric value that the sequence must generate.</li>
-                <li>Review <strong>Records to Re-sequence</strong> in the Run Summary before confirming.</li>
+                <li>Review <strong>Records to Re-sequence</strong> in the Run Summary before confirming. After confirmation, use its smart button to inspect every record that will be changed.</li>
             </ol>
         </div>
     </div>
@@ -122,7 +124,7 @@
                 <div style="height: 100%; background: #fff; padding: 26px; border-radius: 14px; border: 1px solid #e4e0ed;">
                     <div style="font-size: 34px; font-weight: 900; color: #7c58b6;">1</div>
                     <h3 style="font-weight: 750;">Confirm</h3>
-                    <p style="line-height: 1.7;">Review every Draft value and click <strong>Confirm</strong>. Odoo validates the model, fields, scope, company access, and sequence. Configuration becomes read-only.</p>
+                    <p style="line-height: 1.7;">Review every Draft value and click <strong>Confirm</strong>. Odoo validates the model, fields, scope, company access, and sequence. Configuration becomes read-only. Use <strong>Set to Draft</strong> before execution if the configuration needs to be changed.</p>
                 </div>
             </div>
             <div class="col-md-4 mb-4">

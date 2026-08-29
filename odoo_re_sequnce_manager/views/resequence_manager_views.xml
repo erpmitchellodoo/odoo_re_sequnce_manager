@@ -30,11 +30,19 @@
                 <header>
                     <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
                             invisible="state != 'draft'"/>
+                    <button name="action_draft" type="object" string="Set to Draft" class="btn-secondary"
+                            invisible="state != 'confirm'"/>
                     <button name="action_resequence" type="object" string="Re-sequence" class="btn-primary"
                             invisible="state != 'confirm'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,confirm,done"/>
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_records" type="object" class="oe_stat_button"
+                                icon="fa-list" invisible="state != 'confirm'">
+                            <field name="record_count" widget="statinfo" string="Records to Re-sequence"/>
+                        </button>
+                    </div>
                     <div class="oe_title">
                         <label for="name"/>
                         <h1>
@@ -50,6 +58,9 @@
                             <field name="model_id" options="{'no_create': True, 'no_open': True}"
                                    readonly="state != 'draft'"/>
                             <field name="model_name" readonly="1"/>
+                            <field name="record_domain" widget="domain" string="Record Filter"
+                                   options="{'model': 'model_name', 'in_dialog': True, 'foldable': True}"
+                                   readonly="state != 'draft'"/>
                             <field name="sequence_field_id" options="{'no_create': True, 'no_open': True}"
                                    readonly="state != 'draft'"/>
                             <field name="sequence_id" options="{'no_create': True}"

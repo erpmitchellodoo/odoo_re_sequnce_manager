@@ -2,6 +2,7 @@ import uuid
 
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools.safe_eval import safe_eval
 
 
 class ResequenceManager(models.Model):
@@ -36,6 +37,11 @@ class ResequenceManager(models.Model):
         domain="[('transient', '=', False)]",
     )
     model_name = fields.Char(related="model_id.model", string="Technical Model", store=True)
+    record_domain = fields.Char(
+        string="Record Filter",
+        default="[]",
+        help="Optional domain used to select which records will be re-sequenced.",
+    )
     sequence_field_id = fields.Many2one(
         "ir.model.fields",
         string="Sequence Field",
@@ -93,7 +99,7 @@ class ResequenceManager(models.Model):
             raise UserError(_("A completed re-sequence manager cannot be deleted."))
         return super().unlink()
 
-    @api.depends("model_id", "company_id", "sequence_scope")
+    @api.depends("model_id", "company_id", "sequence_scope", "record_domain")
     def _compute_record_count(self):
         for manager in self:
             manager.record_count = 0
@@ -102,16 +108,31 @@ class ResequenceManager(models.Model):
             model_class = self.env.registry.get(manager.model_name)
             if not model_class:
                 continue
-            if manager.sequence_scope == "global":
-                manager.record_count = self.env[manager.model_name].sudo().search_count([])
-                continue
-            if not manager.company_id:
-                continue
-            company_field = model_class and model_class._fields.get("company_id")
-            if company_field and company_field.store and company_field.comodel_name == "res.company":
-                manager.record_count = self.env[manager.model_name].sudo().search_count([
-                    ("company_id", "=", manager.company_id.id),
-                ])
+            try:
+                records = self.env[manager.model_name].sudo()
+                if manager.sequence_scope == "company" and manager.company_id:
+                    records = records.with_company(manager.company_id)
+                manager.record_count = records.search_count(manager._get_record_domain())
+            except Exception:
+                # The domain widget may temporarily contain an incomplete expression.
+                manager.record_count = 0
+
+    def _get_record_domain(self):
+        self.ensure_one()
+        try:
+            domain = safe_eval(self.record_domain or "[]", {})
+            fields.Domain(domain)
+        except Exception as error:
+            raise ValidationError(_(
+                "The record filter is not a valid domain: %(error)s",
+                error=error,
+            )) from error
+        if self.sequence_scope == "company":
+            domain = fields.Domain.AND([
+                fields.Domain(domain),
+                fields.Domain("company_id", "=", self.company_id.id),
+            ])
+        return domain
 
     def _find_company_sequence(self):
         self.ensure_one()
@@ -146,6 +167,7 @@ class ResequenceManager(models.Model):
         self.sequence_field_id = False
         self.date_field_id = False
         self.sequence_id = False
+        self.record_domain = "[]"
         if not self.model_id:
             return
         model_fields = self.env["ir.model.fields"]
@@ -175,7 +197,7 @@ class ResequenceManager(models.Model):
 
     @api.constrains(
         "sequence_field_id", "date_field_id", "model_id", "order_by",
-        "start_number", "sequence_scope", "company_id", "sequence_id",
+        "start_number", "sequence_scope", "company_id", "sequence_id", "record_domain",
     )
     def _check_configuration(self):
         for manager in self:
@@ -197,6 +219,16 @@ class ResequenceManager(models.Model):
                     raise ValidationError(_("A global manager cannot have a company."))
                 if manager.sequence_id and manager.sequence_id.company_id:
                     raise ValidationError(_("A global manager requires a sequence without a company."))
+            if manager.model_id:
+                domain = manager._get_record_domain()
+                try:
+                    self.env[manager.model_name].sudo().search(domain, limit=1)
+                except Exception as error:
+                    raise ValidationError(_(
+                        "The record filter cannot be applied to %(model)s: %(error)s",
+                        model=manager.model_id.display_name,
+                        error=error,
+                    )) from error
 
     def _check_company_configuration(self):
         self.ensure_one()
@@ -220,11 +252,24 @@ class ResequenceManager(models.Model):
         order_field = self.date_field_id.name if self.order_by == "date" else "id"
         # ID is a deterministic tie-breaker when several records share a date.
         order = "%s %s, id %s" % (order_field, self.direction, self.direction)
-        if self.sequence_scope == "global":
-            return self.env[self.model_name].sudo().search([], order=order)
-        return self.env[self.model_name].sudo().with_company(self.company_id).search([
-            ("company_id", "=", self.company_id.id),
-        ], order=order)
+        records = self.env[self.model_name].sudo()
+        if self.sequence_scope == "company":
+            records = records.with_company(self.company_id)
+        return records.search(self._get_record_domain(), order=order)
+
+    def action_view_records(self):
+        self.ensure_one()
+        if self.state != "confirm":
+            raise UserError(_("Records can only be previewed for a confirmed re-sequence manager."))
+        records = self._get_records()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Records to Re-sequence"),
+            "res_model": self.model_name,
+            "view_mode": "list,form",
+            "domain": [("id", "in", records.ids)],
+            "context": {"create": False},
+        }
 
     def _record_for_write(self, record):
         if self.sequence_scope != "global":
@@ -249,6 +294,15 @@ class ResequenceManager(models.Model):
         self._check_configuration()
         self._check_company_configuration()
         self.with_context(resequence_internal_write=True).write({"state": "confirm"})
+        return True
+
+    def action_draft(self):
+        self.ensure_one()
+        if not self.env.user.has_group("base.group_system"):
+            raise UserError(_("Only Settings administrators can reset a re-sequence manager to draft."))
+        if self.state != "confirm":
+            raise UserError(_("Only a confirmed re-sequence manager can be reset to draft."))
+        self.with_context(resequence_internal_write=True).write({"state": "draft"})
         return True
 
     def action_resequence(self):
@@ -296,6 +350,11 @@ class ResequenceManager(models.Model):
             self._record_for_write(record).with_context(tracking_disable=True).write({
                 sequence_field: "__resequence_%s_%s" % (run_token, record.id),
             })
+        # Persist the collision-safe placeholders before assigning final values.
+        # Without this flush, the ORM can merge both phases into one SQL update;
+        # swapping existing unique values (for example stock picking names) then
+        # violates the unique constraint before all rows have been updated.
+        records.flush_recordset([sequence_field])
 
         reset_sequences = self.env["ir.sequence"].browse()
         reset_ranges = self.env["ir.sequence.date_range"].browse()
