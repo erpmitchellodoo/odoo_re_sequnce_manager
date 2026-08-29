@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_odoo_resequence_manager_list" model="ir.ui.view">
+        <field name="name">odoo.resequence.manager.list</field>
+        <field name="model">odoo.resequence.manager</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'confirm'"
+                       decoration-success="state == 'done'"/>
+                <field name="sequence_scope"/>
+                <field name="company_id"/>
+                <field name="model_id"/>
+                <field name="sequence_field_id"/>
+                <field name="sequence_id"/>
+                <field name="order_by"/>
+                <field name="record_count"/>
+                <field name="last_run_at"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_odoo_resequence_manager_form" model="ir.ui.view">
+        <field name="name">odoo.resequence.manager.form</field>
+        <field name="model">odoo.resequence.manager</field>
+        <field name="arch" type="xml">
+            <form string="Re-sequence Manager">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_draft" type="object" string="Set to Draft" class="btn-secondary"
+                            invisible="state != 'confirm'"/>
+                    <button name="action_resequence" type="object" string="Re-sequence" class="btn-primary"
+                            invisible="state != 'confirm'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirm,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_records" type="object" class="oe_stat_button"
+                                icon="fa-list" invisible="state != 'confirm'">
+                            <field name="record_count" widget="statinfo" string="Records to Re-sequence"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" readonly="state != 'draft'"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Target">
+                            <field name="sequence_scope" widget="radio" readonly="state != 'draft'"/>
+                            <field name="company_id" readonly="state != 'draft'" required="sequence_scope == 'company'"
+                                   invisible="sequence_scope == 'global'"/>
+                            <field name="model_id" options="{'no_create': True, 'no_open': True}"
+                                   readonly="state != 'draft'"/>
+                            <field name="model_name" readonly="1"/>
+                            <field name="record_domain" widget="domain" string="Record Filter"
+                                   options="{'model': 'model_name', 'in_dialog': True, 'foldable': True}"
+                                   readonly="state != 'draft'"/>
+                            <field name="sequence_field_id" options="{'no_create': True, 'no_open': True}"
+                                   readonly="state != 'draft'"/>
+                            <field name="sequence_id" options="{'no_create': True}"
+                                   readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Ordering">
+                            <field name="order_by" widget="radio" readonly="state != 'draft'"/>
+                            <field name="date_field_id" invisible="order_by != 'date'" required="order_by == 'date'"
+                                   options="{'no_create': True, 'no_open': True}"
+                                   readonly="state != 'draft'"/>
+                            <field name="direction" readonly="state != 'draft'"/>
+                            <field name="start_number" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <group string="Run Summary">
+                        <field name="record_count" readonly="1"/>
+                        <field name="last_run_at" readonly="1"/>
+                        <field name="last_run_count" readonly="1"/>
+                        <field name="executed_by_id" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_odoo_resequence_confirmation_wizard_form" model="ir.ui.view">
+        <field name="name">odoo.resequence.confirmation.wizard.form</field>
+        <field name="model">odoo.resequence.confirmation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Confirm Re-sequencing">
+                <div class="alert alert-warning" role="alert">
+                    This operation will permanently replace the existing document numbers.
+                </div>
+                <group>
+                    <field name="manager_id" invisible="1"/>
+                    <field name="record_count" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Re-sequence" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_odoo_resequence_manager" model="ir.actions.act_window">
+        <field name="name">Re-sequence Manager</field>
+        <field name="res_model">odoo.resequence.manager</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_odoo_resequence_manager"
+              name="Re-sequence Manager"
+              parent="base.next_id_5"
+              action="action_odoo_resequence_manager"
+              sequence="20"
+              groups="base.group_system"/>
+</odoo>

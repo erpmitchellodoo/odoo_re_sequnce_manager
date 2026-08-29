@@ -1,0 +1,177 @@
+<section class="oe_container" style="font-family: Inter, Arial, sans-serif; color: #24324a;">
+    <div class="oe_row oe_spaced" style="max-width: 1100px; margin: 0 auto;">
+        <img src="banner.png" alt="Re-sequence Manager banner"
+             style="width: 100%; border-radius: 18px; box-shadow: 0 12px 30px rgba(36, 20, 92, 0.22);"/>
+    </div>
+</section>
+
+<section class="oe_container oe_spaced" style="font-family: Inter, Arial, sans-serif; color: #24324a;">
+    <div class="oe_row" style="max-width: 1000px; margin: 0 auto; text-align: center;">
+        <h1 style="font-size: 42px; font-weight: 800; color: #41246f; margin-bottom: 12px;">
+            Re-sequence Manager
+        </h1>
+        <p style="font-size: 20px; line-height: 1.7; color: #596780; max-width: 850px; margin: 0 auto;">
+            Safely rebuild document numbers in a controlled Draft, Confirm, and Done workflow.
+            Choose the target model, numbering field, sequence, ordering rule, and company scope before execution.
+        </p>
+    </div>
+</section>
+
+<section class="oe_container oe_spaced" style="font-family: Inter, Arial, sans-serif;">
+    <div class="oe_row" style="max-width: 1050px; margin: 0 auto;">
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div style="height: 100%; padding: 26px; border-radius: 14px; background: #f7f4ff; border: 1px solid #e5dcff;">
+                    <h3 style="color: #4d2b82; font-weight: 700;">Controlled workflow</h3>
+                    <p style="line-height: 1.7; margin: 0;">Configure in Draft, lock the settings on Confirm, and permanently close the manager after a successful run.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div style="height: 100%; padding: 26px; border-radius: 14px; background: #effcfb; border: 1px solid #ccefeb;">
+                    <h3 style="color: #087d75; font-weight: 700;">Multi-company ready</h3>
+                    <p style="line-height: 1.7; margin: 0;">Use an isolated company sequence or process every record together when the configured sequence is global.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div style="height: 100%; padding: 26px; border-radius: 14px; background: #f4f7fc; border: 1px solid #dce4f1;">
+                    <h3 style="color: #34527d; font-weight: 700;">Administrator only</h3>
+                    <p style="line-height: 1.7; margin: 0;">Menus, access rights, execution checks, and company record rules restrict the operation to Settings administrators.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_spaced" style="font-family: Inter, Arial, sans-serif; color: #24324a;">
+    <div class="oe_row" style="max-width: 1000px; margin: 0 auto;">
+        <h2 style="font-size: 32px; font-weight: 800; color: #41246f;">Main features</h2>
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <ul style="font-size: 16px; line-height: 2; padding-left: 22px;">
+                    <li>Select any regular Odoo model with a writable stored character field.</li>
+                    <li>Automatically suggest the model's <strong>Name</strong> field and matching sequence.</li>
+                    <li>Order records by database ID or any stored Date/Datetime field.</li>
+                    <li>Choose ascending or descending order and a starting number.</li>
+                    <li>Apply an optional domain to target only the records that need new numbers.</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <ul style="font-size: 16px; line-height: 2; padding-left: 22px;">
+                    <li>Company-specific and global sequence modes.</li>
+                    <li>Automatic handling of sequence date ranges.</li>
+                    <li>Collision-safe temporary values while numbers are replaced.</li>
+                    <li>Run date, run count, and executing administrator recorded after completion.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_spaced" style="font-family: Inter, Arial, sans-serif; color: #24324a; background: #f8f7fc; padding: 42px 20px;">
+    <div class="oe_row" style="max-width: 1000px; margin: 0 auto;">
+        <h2 style="font-size: 32px; font-weight: 800; color: #41246f;">How to configure a manager</h2>
+        <p style="font-size: 17px; line-height: 1.8; color: #596780;">
+            Open <strong>Settings &rarr; Technical &rarr; Sequences &amp; Identifiers &rarr; Re-sequence Manager</strong>
+            and create a new manager. Configuration is available only while the manager is in Draft.
+        </p>
+
+        <div style="background: #fff; border-radius: 14px; padding: 28px; margin-top: 22px; border: 1px solid #e4e0ed;">
+            <ol style="font-size: 16px; line-height: 1.9; padding-left: 24px; margin: 0;">
+                <li><strong>Name:</strong> enter a clear reference such as “Sales Orders 2026 Re-sequence”.</li>
+                <li><strong>Sequence Scope:</strong> choose Company-specific or Global.</li>
+                <li><strong>Company:</strong> in Company-specific mode, select the company whose records will be changed.</li>
+                <li><strong>Model:</strong> select the target model, for example Sales Order.</li>
+                <li><strong>Record Filter:</strong> optionally add a domain to limit the records included in the operation.</li>
+                <li><strong>Sequence Field:</strong> verify the character field containing the document number, usually Name.</li>
+                <li><strong>Connected Sequence:</strong> verify or select the sequence that must generate the new values.</li>
+                <li><strong>Order By:</strong> choose Record ID or Date Field.</li>
+                <li><strong>Date Field:</strong> when ordering by date, select the relevant Date or Datetime field.</li>
+                <li><strong>Direction:</strong> choose the lowest/oldest records first or the highest/newest records first.</li>
+                <li><strong>Start Number:</strong> enter the first numeric value that the sequence must generate.</li>
+                <li>Review <strong>Records to Re-sequence</strong> in the Run Summary before confirming. After confirmation, use its smart button to inspect every record that will be changed.</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_spaced" style="font-family: Inter, Arial, sans-serif; color: #24324a;">
+    <div class="oe_row" style="max-width: 1000px; margin: 0 auto;">
+        <h2 style="font-size: 32px; font-weight: 800; color: #41246f;">Choose the correct sequence scope</h2>
+        <div class="row mt-4">
+            <div class="col-md-6 mb-4">
+                <div style="height: 100%; padding: 28px; border: 2px solid #7c58b6; border-radius: 14px;">
+                    <h3 style="font-weight: 800; color: #4d2b82;">Company-specific</h3>
+                    <p style="line-height: 1.8;">Use this when the sequence has a company. The manager requires that company and processes only records whose Company matches it. The sequence must belong to the same company.</p>
+                    <p style="line-height: 1.8; margin-bottom: 0;"><strong>Recommended for:</strong> separate sales, purchase, stock, or custom numbering per company.</p>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div style="height: 100%; padding: 28px; border: 2px solid #18a89c; border-radius: 14px;">
+                    <h3 style="font-weight: 800; color: #087d75;">Global</h3>
+                    <p style="line-height: 1.8;">Use this only when the sequence has no company. Company is cleared and all records of the selected model are processed together so the shared counter remains consistent.</p>
+                    <p style="line-height: 1.8; margin-bottom: 0;"><strong>Important:</strong> never use a global sequence to re-sequence only one company.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_spaced" style="font-family: Inter, Arial, sans-serif; color: #24324a; background: #f8f7fc; padding: 42px 20px;">
+    <div class="oe_row" style="max-width: 1000px; margin: 0 auto;">
+        <h2 style="font-size: 32px; font-weight: 800; color: #41246f;">How to re-sequence records</h2>
+        <div class="row mt-4">
+            <div class="col-md-4 mb-4">
+                <div style="height: 100%; background: #fff; padding: 26px; border-radius: 14px; border: 1px solid #e4e0ed;">
+                    <div style="font-size: 34px; font-weight: 900; color: #7c58b6;">1</div>
+                    <h3 style="font-weight: 750;">Confirm</h3>
+                    <p style="line-height: 1.7;">Review every Draft value and click <strong>Confirm</strong>. Odoo validates the model, fields, scope, company access, and sequence. Configuration becomes read-only. Use <strong>Set to Draft</strong> before execution if the configuration needs to be changed.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div style="height: 100%; background: #fff; padding: 26px; border-radius: 14px; border: 1px solid #e4e0ed;">
+                    <div style="font-size: 34px; font-weight: 900; color: #7c58b6;">2</div>
+                    <h3 style="font-weight: 750;">Review the warning</h3>
+                    <p style="line-height: 1.7;">Click <strong>Re-sequence</strong>. A modal displays the number of affected records and warns that existing document numbers will be permanently replaced.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div style="height: 100%; background: #fff; padding: 26px; border-radius: 14px; border: 1px solid #e4e0ed;">
+                    <div style="font-size: 34px; font-weight: 900; color: #18a89c;">3</div>
+                    <h3 style="font-weight: 750;">Run</h3>
+                    <p style="line-height: 1.7;">Click the modal's <strong>Re-sequence</strong> button. Records are ordered, temporary collision-safe values are assigned, and final numbers are generated from the selected sequence.</p>
+                </div>
+            </div>
+        </div>
+        <div style="padding: 22px 26px; margin-top: 12px; border-left: 5px solid #18a89c; background: #edfbf9; border-radius: 8px;">
+            After success, the manager moves to <strong>Done</strong>. Run At, Run Count, and Executed By are recorded.
+            A Done manager cannot be edited, re-run, reset, or deleted.
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_spaced" style="font-family: Inter, Arial, sans-serif; color: #24324a;">
+    <div class="oe_row" style="max-width: 1000px; margin: 0 auto;">
+        <h2 style="font-size: 32px; font-weight: 800; color: #41246f;">Safety checklist</h2>
+        <div style="padding: 28px; border-radius: 14px; background: #fff7e8; border: 1px solid #f4d58b;">
+            <ul style="font-size: 16px; line-height: 2; margin: 0; padding-left: 22px;">
+                <li>Create and verify a database backup before changing production document numbers.</li>
+                <li>Run the operation when users and integrations are not creating documents from the same sequence.</li>
+                <li>Verify whether changing numbers is legally permitted for accounting, tax, or posted documents.</li>
+                <li>Test the exact configuration in a staging database before production.</li>
+                <li>Use Company-specific mode unless the connected sequence is genuinely shared globally.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_spaced" style="font-family: Inter, Arial, sans-serif; color: #24324a;">
+    <div class="oe_row" style="max-width: 1000px; margin: 0 auto; text-align: center; padding: 38px 20px; border-radius: 18px; background: #fff; color: #000;">
+
+        <h2 style="font-size: 30px; font-weight: 800; color: #000;">Built for Odoo 19</h2>
+        <p style="font-size: 17px; line-height: 1.8; max-width: 760px; margin: 0 auto; color: #000;">
+            A focused technical utility for controlled sequence correction, with administrator-only access,
+            multi-company record rules, date-aware generation, and an auditable one-run workflow.
+        </p>
+         <h2 style="font-size: 30px; font-weight: 800; color: #000;">Support: erpmitchellodoo@gmail.com</h2>
+    </div>
+</section>
