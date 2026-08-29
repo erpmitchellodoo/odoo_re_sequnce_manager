@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_odoo_resequence_manager_multi_company" model="ir.rule">
+        <field name="name">Re-sequence Manager: multi-company</field>
+        <field name="model_id" ref="model_odoo_resequence_manager"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('base.group_system'))]"/>
+    </record>
+</odoo>

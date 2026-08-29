@@ -1,0 +1,20 @@
+{
+    "name": "Re-sequence Manager",
+    "version": "18.0.1.0.0",
+    "category": "Technical",
+    "summary": "Safely re-sequence records in a selected model",
+    "description": "Configure, confirm, and safely re-sequence document numbers by company or with a global sequence.",
+    "depends": ["base"],
+    'author': 'Mitchel Admin',
+    'maintainer': 'Mitchel Admin',
+    'support': 'erpmitchellodoo@gmail.com',
+    "data": [
+        "security/resequence_manager_security.xml",
+        "security/ir.model.access.csv",
+        "views/resequence_manager_views.xml",
+    ],
+    "application": True,
+    "installable": True,
+    "images": ["static/description/banner.png"],
+    "license": "LGPL-3",
+}
